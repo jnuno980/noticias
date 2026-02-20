@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
+import { supabase } from '@/lib/supabaseClient';
 
 type Noticia = {
   id: string;
@@ -7,11 +7,6 @@ type Noticia = {
   categoria: string | null;
   created_at: string | null;
 };
-
-const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 async function buscarNoticias(): Promise<Noticia[]> {
   const { data, error } = await supabase
